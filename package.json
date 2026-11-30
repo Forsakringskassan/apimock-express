@@ -95,7 +95,7 @@
     "@forsakringskassan/eslint-config-vitest": "15.14.1",
     "@forsakringskassan/prettier-config": "3.7.15",
     "@html-validate/release-scripts": "7.6.22",
-    "@microsoft/api-extractor": "7.60.1",
+    "@microsoft/api-extractor": "7.60.2",
     "@types/debug": "4.1.13",
     "@types/node": "22.20.7",
     "@typescript/native": "npm:typescript@7.0.2",
