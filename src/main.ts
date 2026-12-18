@@ -14,6 +14,7 @@ import { type VitePluginOptions } from "./vite-plugin-options";
 export {
     type GenerateForBrowserOptions,
     generateForBrowser,
+    generateForBrowserModule,
 } from "./node/generate-for-browser";
 export { selectResponse } from "./common";
 export { type MiddlewareConfiguration } from "./middleware-configuration";

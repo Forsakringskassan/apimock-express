@@ -24,6 +24,9 @@ export type DynamicMockResponse<T = unknown> = (req: MockRequest) => StaticMockR
 export function generateForBrowser(apiDirectory: string, userOptions?: GenerateForBrowserOptions): Promise<Mock[]>;
 
 // @beta (undocumented)
+export function generateForBrowserModule(apiDirectory: string, outputFilePath: string, userOptions?: GenerateForBrowserOptions): Promise<void>;
+
+// @beta (undocumented)
 export interface GenerateForBrowserOptions {
     baseApiPath?: string;
     rootPath?: string;
