@@ -22,7 +22,7 @@ jobs:
               uses: Forsakringskassan/prettier-config@d518252f9420ddf6cd55d89e1059c8210b1b162a # v3.7.18
             - name: ESLint
               if: success() || failure()
-              uses: Forsakringskassan/eslint-config@8744209f120b804b6fad7f49ee589eff94bf40cf # v15.14.13
+              uses: Forsakringskassan/eslint-config@4f083b61aae2218743be74b9d660a3f47b7b0d1d # v15.15.2
     npm-pkg-lint:
         runs-on: ubuntu-latest
         steps:
