@@ -91,10 +91,9 @@ The Vite plugin accepts the same second argument as `apimock.config` (see `verbo
 Enable/disable the plugin. Can optionally be set to `"serve"` or `"preview"` to only enable the plugin for the dev server or the preview server. Default is `true` (enabled for all commands).
 
 ```ts
-apimockPlugin(
-    [{ url: "/api/foo", dir: "tests/mock/foo" }],
-    { enabled: "serve" },
-);
+apimockPlugin([{ url: "/api/foo", dir: "tests/mock/foo" }], {
+    enabled: "serve",
+});
 ```
 
 ### With Vue CLI
@@ -216,10 +215,7 @@ The base delay (in milliseconds) for all requests to this url, before the mock w
 An optional second argument to `apimock.config(...)` with additional settings for the apimock.
 
 ```js
-apimock.config(
-    [{ url: "/api1/", dir: "test/api1" }],
-    { verbose: false },
-);
+apimock.config([{ url: "/api1/", dir: "test/api1" }], { verbose: false });
 ```
 
 #### `verbose`
