@@ -1,6 +1,6 @@
 # @forsakringskassan/apimock-express
 
-> A middleware for the grunt-contrib-connect plugin that mocks a REST api with json-files from the filesystem. Makes it easy to develop and test your client code independent of the server.
+> An Express/Connect middleware (also available as a Vite plugin and in a browser/MSW mode) that mocks a REST api with file-based or inline mocks. Makes it easy to develop and test your client code independent of the server.
 
 This was originally forked from [grunt-connect-apimock][grunt-connect-apimock] via the Express fork [apimock-express][apimock-express].
 
@@ -76,6 +76,25 @@ export default defineConfig({
         ]),
     ],
 });
+```
+
+The Vite plugin accepts the same second argument as `apimock.config` (see `verbose` under [Mock Configuration](#mock-configuration)), plus the following option:
+
+#### `enabled`
+
+**Type:** `"serve"` | `"preview"` | `Boolean`
+
+**Required:** no
+
+**Default value:** true
+
+Enable/disable the plugin. Can optionally be set to `"serve"` or `"preview"` to only enable the plugin for the dev server or the preview server. Default is `true` (enabled for all commands).
+
+```ts
+apimockPlugin(
+    [{ url: "/api/foo", dir: "tests/mock/foo" }],
+    { enabled: "serve" },
+);
 ```
 
 ### With Vue CLI
@@ -176,7 +195,7 @@ The beginning of the url for your REST-api that you want to mock.
 **Required:** yes
 
 The directory where your mock files for the apimock is located.
-The location is relative to the current working directory.
+The location can be relative to the current working directory or an absolute path.
 
 #### `delay`
 
@@ -187,6 +206,31 @@ The location is relative to the current working directory.
 **Default value:** 0
 
 The base delay (in milliseconds) for all requests to this url, before the mock will respond.
+
+### `apimock.config` options
+
+**Type:** `object`
+
+**Required:** no
+
+An optional second argument to `apimock.config(...)` with additional settings for the apimock.
+
+```js
+apimock.config(
+    [{ url: "/api1/", dir: "test/api1" }],
+    { verbose: false },
+);
+```
+
+#### `verbose`
+
+**Type:** `Boolean`
+
+**Required:** no
+
+**Default value:** true
+
+If enabled a summary of the configured mocks will be printed (using `console.table`). Set `DEBUG=apimock` to see debugging messages.
 
 ## File format
 
